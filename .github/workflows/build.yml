@@ -38,6 +38,13 @@ jobs:
       - name: Collect the coverage
         run: |
           llvm-cov show --show-branches=count --instr-profile merged.profdata build/coverage_test1 -object build/coverage_test2 > coverage.txt
+          
+      - name: Archive coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.txt
+
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v4
         env:
